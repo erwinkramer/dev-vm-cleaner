@@ -106,7 +106,8 @@ function Invoke-ContainerEnginePrune {
     Write-Log "Pruning unused $Engine containers, images, and volumes..."
     $prune = Invoke-NativeCommand -FilePath $commandPath -Arguments ($commandPrefix + $pruneArgs)
     if ($prune.ExitCode -ne 0 -and $Engine -eq "podman") {
-        # Known Podman bug: pruning a batch that contains --linked containers
+        # Known Podman bug (related https://github.com/podman-container-tools/podman/issues/20987):
+        # pruning a batch that contains --linked containers
         # (podman-compose depends_on) aborts mid-batch with "has dependent
         # containers ... container already exists" (exit 125). Work around it:
         # remove the stopped containers by hand, newest first (a linked
